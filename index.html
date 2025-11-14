@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Page Title and Description -->
+    <title>shahinnetplus — شاهین بخشی | مهندسی IT، هوش مصنوعی و توسعهٔ اینستاگرام</title>
+    <meta name="description" content="من شاهین بخشی هستم؛ دانشجوی مهندسی فناوری اطلاعات و مشاوره فضای مجازی. در حوزهٔ هوش مصنوعی و تحلیل داده برای رشد و بهینه‌سازی پیج‌های اینستاگرام فعالیت می‌کنم.">
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font (Vazirmatn for Persian) -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Set Vazirmatn as the default sans-serif font
+                        sans: ['Vazirmatn', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        // Custom neo-brutalist shadow
+                        'neo': '6px 6px 0 0 #000',
+                        'neo-sm': '3px 3px 0 0 #000',
+                    },
+                    colors: {
+                        'brand-accent': '#fde047', // A strong yellow (yellow-300)
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles for Animations and Font -->
+    <style>
+        /* 1. Apply the custom font to the whole body and set site background */
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            /* آبی نفتی (petrol) background */
+            background-color: #003B46;
+            color: #ffffff;
+        }
+
+        /* 2. Enable smooth scrolling for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 3. Scroll Animation: Base state for elements */
+        /* We select elements with the 'data-scroll' attribute */
+        [data-scroll] {
+            transition: opacity 0.7s, transform 0.7s;
+            transition-timing-function: cubic-bezier(0.165, 0.84, 0.44, 1);
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        /* 4. Scroll Animation: 'in-view' state when visible */
+        [data-scroll].in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 5. Neo-brutalist button hover effect (RTL-aware) */
+        /* Moves down and to the right (which is -x in RTL) */
+        .btn-neo {
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+        .btn-neo:hover {
+            transform: translateY(3px) translateX(-3px);
+            box-shadow: none !important; /* !important to override potential hover:shadow-neo */
+        }
+        
+        .card-neo:hover {
+             transform: translateY(4px) translateX(-4px);
+             box-shadow: 2px 2px 0 0 #000 !important;
+        }
+
+    .icon-link{
+      width:var(--size);
+      height:var(--size);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:1px;
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.04);
+      text-decoration:none;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+      position:relative;
+    }
+    .icon-link svg{ width:28px; height:28px; display:block; }
+    .icon-link:hover{
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+      border-color: rgba(255,255,255,0.08);
+    }
+    .email{ --c: #f97316; }
+    .instagram{ --c: #e1306c; }
+    .telegram{ --c: #2aa4dc; }
+    .whatsapp{ --c: #25d366; }
+    .icon-link svg path, .icon-link svg circle, .icon-link svg rect{
+      fill: var(--c);
+      stroke: none;
+    }
+    .icon-link .tip{
+      position:absolute;
+      bottom:calc(var(--size) + 8px);
+      right:50%;
+      transform:translateX(50%);
+      background: rgba(0,0,0,0.75);
+      color:#fff;
+      padding:6px 8px;
+      border-radius:6px;
+      font-size:13px;
+      white-space:nowrap;
+      opacity:0;
+      pointer-events:none;
+      transition:opacity .12s;
+    }
+    .icon-link:hover .tip{ opacity:1; }
+    @media (max-width:420px){
+      .card{ gap:10px; padding:12px; }
+      :root{ --size:8px; }
+    }
+  </style>
+</head>
+<body>
+
+    </style>
+</head>
+<body class="bg-gray-50 text-black font-sans antialiased">
+
+    <!-- Main Content Wrapper -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Header and Navigation -->
+        <header class="py-6 border-b-2 border-black">
+            <nav class="flex justify-between items-center">
+                <!-- Logo/Title -->
+                <a href="#home" class="text-3xl font-black text-black">shahinnetplus</a>
+                
+                <!-- Navigation Links (Hidden on small screens) -->
+                <ul class="hidden md:flex items-center space-i-4">
+                    <li><a href="#about" class="text-lg font-bold py-2 px-4">درباره من</a></li>
+                    <li><a href="#services" class="text-lg font-bold py-2 px-4">خدمات</a></li>
+                    <li><a href="#projects" class="text-lg font-bold py-2 px-4">پروژه‌ها</a></li>
+                    <li>
+                        <a href="#contact" class="btn-neo text-lg font-bold py-2 px-5 bg-brand-accent border-2 border-black shadow-neo-sm">
+                            تماس
+                        </a>
+                    </li>
+                </ul>
+                
+                <!-- Mobile Menu Button (placeholder) -->
+                <div class="md:hidden">
+                    <a href="#contact" class="btn-neo text-base font-bold py-2 px-4 bg-brand-accent border-2 border-black shadow-neo-sm">
+                        تماس
+                    </a>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section id="home" class="py-24 md:py-40" data-scroll>
+                <div class="max-w-4xl">
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-black leading-tight">
+                        سلام! من شاهین بخشی هستم
+                        <span class="block mt-2">دانشجوی مهندسی IT</span>
+                    </h1>
+                    <p class="mt-8 text-xl md:text-2xl text-gray-800 leading-relaxed">
+                        من با استفاده از هوش مصنوعی، تحلیل داده و ابزارهای اتوماسیون، به پیج‌های اینستاگرام کمک می‌کنم تا تعامل بالا، رشد هدفمند و نتایج واقعی داشته باشند.
+                    </p>
+                    <a href="#services" class="btn-neo inline-block mt-12 text-xl font-bold py-4 px-10 bg-brand-accent border-2 border-black shadow-neo text-black">
+                        مشاهده خدمات
+                    </a>
+                </div>
+            </section>
+
+            <!-- About Me Section -->
+            <section id="about" class="py-20 border-t-2 border-black">
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-12 items-start">
+                    <!-- Text Content -->
+                    <div class="md:col-span-3" data-scroll>
+                        <h2 class="text-4xl font-black mb-8">درباره من</h2>
+                        <div class="space-y-5 text-lg text-gray-800 leading-relaxed">
+                            <p>
+                                من در مسیر تخصصی مهندسی IT، با تمرکز بر هوش مصنوعی و کاربرد آن در شبکه‌های اجتماعی فعالیت می‌کنم.
+                                کارم عملی و نتیجه‌محور است:
+                            </p>
+                            <ul class="list-disc list-outside pr-5 space-y-3">
+                                <li>تحلیل و استخراج داده‌های پیج</li>
+                                <li>ساخت مدل‌های سبک هوش مصنوعی برای پیش‌بینی ترند و تحلیل احساسات</li>
+                                <li>اتوماسیون انتشار محتوا</li>
+                                <li>ارائهٔ گزارش‌های رشد هفتگی و ماهانه</li>
+                                <li>ایجاد استراتژی محتوا براساس رفتار دنبال‌کننده‌ها</li>
+                            </ul>
+                            <p class="font-bold">
+                                هدف من ساختن یک سیستم هوشمند و داده‌محور برای مدیریت حرفه‌ای پیج‌های اینستاگرام است.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Image -->
+                    <div class="md:col-span-2" data-scroll>
+                        <div class="border-2 border-black p-2 shadow-neo bg-white">
+                            <img src="images/5814453238894365575.jpg" alt="عکس شاهین بخشی در " class="w-full h-auto object-cover">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+           <section class="max-w-3xl mx-auto p-6 space-y-6">
+  <h2 class="text-3xl font-bold text-center mb-6">خدمات من</h2>
+
+  <!-- Service 1 -->
+  <div class="border border-gray-300 rounded-xl p-4 shadow-md hover:shadow-xl transition">
+    <button onclick="toggleDetails(1)" class="w-full flex justify-between items-center text-lg font-semibold">
+      1. استراتژی محتوا و تحلیل رقبا
+      <span id="arrow1" class="transition">▼</span>
+    </button>
+    <p class="text-gray-600 mt-2">تحلیل رفتار رقبا، ساخت برنامه رشد و تدوین تقویم محتوا.</p>
+
+    <div id="details1" class="hidden mt-3 text-gray-700 leading-7">
+      تحلیل الگوریتمی رقبا، بررسی نقاط قوت و ضعف، شناسایی ترندها، آنالیز تعامل و تدوین یک مسیر رشد مستمر.  
+      این بخش اساس ساخت یک برند قدرتمند در اینستاگرام است.
+    </div>
+  </div>
+
+  <!-- Service 2 -->
+  <div class="border border-gray-300 rounded-xl p-4 shadow-md hover:shadow-xl transition">
+    <button onclick="toggleDetails(2)" class="w-full flex justify-between items-center text-lg font-semibold">
+      2. اتوماسیون و مدیریت هوشمند پیج
+      <span id="arrow2" class="transition">▼</span>
+    </button>
+    <p class="text-gray-600 mt-2">زمان‌بندی محتوا، واکشی آمار و تولید گزارش خودکار.</p>
+
+    <div id="details2" class="hidden mt-3 text-gray-700 leading-7">
+      شامل زمان‌بندی پست و استوری، پاسخ‌دهی هوشمند، آنالیز خودکار داده‌ها، و ساخت گزارش‌های تحلیلی پیشرفته.
+      هدف: کاهش زمان و افزایش دقت مدیریت پیج.
+    </div>
+  </div>
+
+  <!-- Service 3 -->
+  <div class="border border-gray-300 rounded-xl p-4 shadow-md hover:shadow-xl transition">
+    <button onclick="toggleDetails(3)" class="w-full flex justify-between items-center text-lg font-semibold">
+      3. تحلیل AI برای اینستاگرام
+      <span id="arrow3" class="transition">▼</span>
+    </button>
+    <p class="text-gray-600 mt-2">تحلیل احساسات، پیش‌بینی تعامل، دسته‌بندی مخاطبان.</p>
+
+    <div id="details3" class="hidden mt-3 text-gray-700 leading-7">
+      هوش مصنوعی رفتار کاربران را تحلیل می‌کند، بهترین زمان انتشار را تشخیص می‌دهد، و تعامل پست‌ها را پیش‌بینی می‌کند.
+      این بخش قوی‌ترین ابزار برای رشد هوشمند پیج است.
+    </div>
+  </div>
+
+  <!-- Service 4 -->
+  <div class="border border-gray-300 rounded-xl p-4 shadow-md hover:shadow-xl transition">
+    <button onclick="toggleDetails(4)" class="w-full flex justify-between items-center text-lg font-semibold">
+      4. مشاوره تخصصی رشد اینستاگرام
+      <span id="arrow4" class="transition">▼</span>
+    </button>
+    <p class="text-gray-600 mt-2">مناسب برای کسب‌وکارها، برندها و فروشگاه‌ها.</p>
+
+    <div id="details4" class="hidden mt-3 text-gray-700 leading-7">
+      تحلیل بیزینس مدل، بررسی رفتار مشتریان، انتخاب بهترین استراتژی محتوا،
+      افزایش نرخ تعامل و ساخت یک مسیر رشد پایدار و اختصاصی.
+    </div>
+  </div>
+
+  <!-- Service 5 -->
+  <div class="border border-gray-300 rounded-xl p-4 shadow-md hover:shadow-xl transition">
+    <button onclick="toggleDetails(5)" class="w-full flex justify-between items-center text-lg font-semibold">
+      5. تولید محتوا داده‌محور
+      <span id="arrow5" class="transition">▼</span>
+    </button>
+    <p class="text-gray-600 mt-2">پیشنهاد پست و کپشن براساس رفتار مخاطب و ترندهای روز.</p>
+
+    <div id="details5" class="hidden mt-3 text-gray-700 leading-7">
+      استخراج داده از تعاملات کاربران، تحلیل محتوای موفق گذشته، شناسایی ترندها،
+      و تولید محتوایی کاملاً مطابق نیاز مخاطبان.
+    </div>
+  </div>
+</section>
+
+<script>
+  function toggleDetails(id) {
+    const box = document.getElementById("details" + id);
+    const arrow = document.getElementById("arrow" + id);
+
+    if (box.classList.contains("hidden")) {
+      box.classList.remove("hidden");
+      box.classList.add("animate-fadeIn");
+      arrow.style.transform = "rotate(180deg)";
+    } else {
+      box.classList.add("hidden");
+      arrow.style.transform = "rotate(0deg)";
+    }
+  }
+</script>
+
+<style>
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fadeIn {
+    animation: fadeIn 0.3s ease;
+  }
+</style>
+
+            <!-- Skills Section -->
+            
+            <!-- Reels Section (Instagram oEmbed blocks) -->
+            <section id="reels" class="py-20 border-t-2 border-black">
+                <h2 class="text-4xl font-black mb-6 text-center" data-scroll>کلیپ‌ها و ریلزها</h2>
+                <p class="text-center text-lg text-gray-700 mb-4" data-scroll>کلیپ‌های جدیدم — پیش‌نمایش زنده از اینستاگرام. روی ویدیو یا دکمهٔ پایین کلیک کنید تا در اینستاگرام باز شود.</p>
+                <div class="text-center mb-8" data-scroll>
+                    <a href="https://www.instagram.com/shahin.tech.ir" target="_blank" rel="noopener noreferrer" class="inline-block py-2 px-4 bg-brand-accent border-2 border-black font-bold text-black">مشاهده همه در اینستاگرام</a>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <div data-scroll style="transition-delay: 0.1s;" class="p-2">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DQ37hRTDBlM/" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px;">
+                            <a href="https://www.instagram.com/reel/DQ37hRTDBlM/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="></a>
+                        </blockquote>
+                        <div class="mt-3 text-center">
+                            <div class="text-lg font-bold text-white">کلیپ ۱</div>
+                            <a href="https://www.instagram.com/reel/DQ37hRTDBlM/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 py-2 px-4 bg-brand-accent border-2 border-black font-bold text-black">مشاهده در اینستاگرام</a>
+                        </div>
+                    </div>
+
+                    <div data-scroll style="transition-delay: 0.2s;" class="p-2">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DQu0wXDjFCD/" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px;">
+                            <a href="https://www.instagram.com/reel/DQu0wXDjFCD/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="></a>
+                        </blockquote>
+                        <div class="mt-3 text-center">
+                            <div class="text-lg font-bold text-white">کلیپ ۲</div>
+                            <a href="https://www.instagram.com/reel/DQu0wXDjFCD/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 py-2 px-4 bg-brand-accent border-2 border-black font-bold text-black">مشاهده در اینستاگرام</a>
+                        </div>
+                    </div>
+
+                    <div data-scroll style="transition-delay: 0.3s;" class="p-2">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DQh4P_zAFme/" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px;">
+                            <a href="https://www.instagram.com/reel/DQh4P_zAFme/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="></a>
+                        </blockquote>
+                        <div class="mt-3 text-center">
+                            <div class="text-lg font-bold text-white">کلیپ ۳</div>
+                            <a href="https://www.instagram.com/reel/DQh4P_zAFme/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 py-2 px-4 bg-brand-accent border-2 border-black font-bold text-black">مشاهده در اینستاگرام</a>
+                        </div>
+                    </div>
+
+                    <div data-scroll style="transition-delay: 0.4s;" class="p-2">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DPa9Qw_jAEg/" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px;">
+                            <a href="https://www.instagram.com/reel/DPa9Qw_jAEg/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="></a>
+                        </blockquote>
+                        <div class="mt-3 text-center">
+                            <div class="text-lg font-bold text-white">کلیپ ۴</div>
+                            <a href="https://www.instagram.com/reel/DPa9Qw_jAEg/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 py-2 px-4 bg-brand-accent border-2 border-black font-bold text-black">مشاهده در اینستاگرام</a>
+                        </div>
+                    </div>
+
+                    <div data-scroll style="transition-delay: 0.5s;" class="p-2">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DOQ5JPkDH9B/" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px;">
+                            <a href="https://www.instagram.com/reel/DOQ5JPkDH9B/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="></a>
+                        </blockquote>
+                        <div class="mt-3 text-center">
+                            <div class="text-lg font-bold text-white">کلیپ ۵</div>
+                            <a href="https://www.instagram.com/reel/DOQ5JPkDH9B/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 py-2 px-4 bg-brand-accent border-2 border-black font-bold text-black">مشاهده در اینستاگرام</a>
+                        </div>
+                    </div>
+
+                    <div data-scroll style="transition-delay: 0.6s;" class="p-2">
+                        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DNWcbWjAq_Z/" data-instgrm-version="14" style="background:#fff; border:0; margin:0 auto; max-width:540px;">
+                            <a href="https://www.instagram.com/reel/DNWcbWjAq_Z/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA=="></a>
+                        </blockquote>
+                        <div class="mt-3 text-center">
+                            <div class="text-lg font-bold text-white">کلیپ ۶</div>
+                            <a href="https://www.instagram.com/reel/DNWcbWjAq_Z/?utm_source=ig_web_copy_link&igsh=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="inline-block mt-2 py-2 px-4 bg-brand-accent border-2 border-black font-bold text-black">مشاهده در اینستاگرام</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="skills" class="py-20 border-t-2 border-black">
+                <h2 class="text-4xl font-black mb-12 text-center" data-scroll>مهارت‌ها</h2>
+                
+                <div class="flex flex-wrap justify-center gap-4" data-scroll>
+                    <span class="py-3 px-6 bg-brand-accent border-2 border-black font-bold shadow-neo-sm text-lg">Data Analysis</span>
+                    <span class="py-3 px-6 bg-brand-accent border-2 border-black font-bold shadow-neo-sm text-lg">Instagram Growth</span>
+                    <span class="py-3 px-6 bg-brand-accent border-2 border-black font-bold shadow-neo-sm text-lg">API Integration</span>
+                    <span class="py-3 px-6 bg-brand-accent border-2 border-black font-bold shadow-neo-sm text-lg">Git & GitHub</span>
+                    <span class="py-3 px-6 bg-brand-accent border-2 border-black font-bold shadow-neo-sm text-lg">Automation Tools</span>
+                </div>
+            </section>
+
+            <!-- Resume Summary Section -->
+            <section id="resume" class="py-20 border-t-2 border-black bg-black text-white">
+                <div class="text-center max-w-4xl mx-auto" data-scroll>
+                    <h2 class="text-4xl font-black mb-8">رزومه خلاصه</h2>
+                    <p class="text-2xl md:text-3xl leading-relaxed">
+                        دانشجوی مهندسی IT — متخصص تحلیل داده و هوش مصنوعی برای اینستاگرام.
+                        سازنده <a href="https://t.me/shahinnetplus" target="_blank" class="text-brand-accent underline">shahin.tech.ir</a>.
+                        تجربه در ساخت مدل‌های ML، اتوماسیون محتوا و تحلیل شبکه‌های اجتماعی.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-20 border-t-2 border-black">
+                <div class="text-center" data-scroll>
+                    <h2 class="text-4xl font-black mb-6">تماس با من</h2>
+                    <p class="text-xl text-gray-800 mb-12">برای همکاری، مشاوره یا سفارش پروژه:</p>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                   
+    <!-- ایمیل -->
+    <a class="icon-link email" href="mailto:shahinkha6316@gmail.com"
+       title="ایمیل — shahinkha6316@gmail.com" aria-label="ایمیل">
+      <svg viewBox="0 0 24 24"><path d="M2 6.5C2 5.12 3.12 4 4.5 4h15C20.88 4 22 5.12 22 6.5v11C22 19.88 20.88 21 19.5 21h-15C3.12 21 2 19.88 2 18.5v-12zM4.5 6C4.224 6 4 6.224 4 6.5v.698l8 4.8 8-4.8V6.5c0-.276-.224-.5-.5-.5h-15zM20 8.01l-7.447 4.468a1 1 0 0 1-1.106 0L4 8.01V18.5c0 .276.224.5.5.5h15c.276 0 .5-.224.5-.5V8.01z"/></svg>
+      <span class="tip">ارسال ایمیل</span>
+    </a>
+
+    <!-- اینستاگرام -->
+    <a class="icon-link instagram" href="https://instagram.com/shahin.tech.ir" target="_blank" rel="noopener noreferrer"
+       title="اینستاگرام — @shahin.tech.ir" aria-label="اینستاگرام">
+      <svg viewBox="0 0 24 24"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm0 2A3 3 0 0 0 4 7v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3H7zm5 3.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.5 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+      <span class="tip">اینستاگرام</span>
+    </a>
+
+    <!-- تلگرام -->
+    <a class="icon-link telegram" href="https://t.me/Shahiningers" target="_blank" rel="noopener noreferrer"
+       title="تلگرام — @Shahiningers" aria-label="تلگرام">
+      <svg viewBox="0 0 24 24"><path d="M21.6 2.3c-.3-.2-.7-.2-1 .0L2.8 9.2c-.9.3-.9 1.2-.2 1.5l4.1 1.3 1.5 4.6c.3.8 1.1.9 1.6.3l2.6-2.7 4.7 3.5c.9.6 1.9.1 2.2-1.0l2.0-8.8c.2-.8-.1-1.7-.8-2.1zM8.3 12.3L5.4 11l12-6.1-8.9 7.4z"/></svg>
+      <span class="tip">تلگرام</span>
+    </a>
+
+    <!-- واتس‌اپ → شماره اصلاح شده -->
+    <a class="icon-link whatsapp" href="https://wa.me/989116374126" target="_blank" rel="noopener noreferrer"
+       title="واتس‌اپ — 09116374126" aria-label="واتس‌اپ">
+      <svg viewBox="0 0 24 24"><path d="M20.5 3.5A11 11 0 0 0 3.6 16.2l-1 3.7 3.8-1.0a11 11 0 1 0 14.1-15.4zM12 20.2a8 8 0 1 1 5.5-14.1 8 8 0 0 1-5.5 14.1zM16.3 14.7c-.3-.1-1.9-.9-2.1-1.0-.3-.2-.5-.1-.9.1-.4.2-.9.3-1.3.1-1.1-.5-2.6-2.0-2.9-3.1-.1-.2 0-.5.2-.7.2-.2.3-.5.4-.8.1-.3 0-.6-.2-.8-.4-.4-1.0-1.1-1.0-1.9 0-.9.6-1.3 1.2-1.6.7-.3 1.6-.3 2.6.4 1.1.8 1.8 1.9 2.4 2.6.6.7 1.1 1.5 1.3 2.2.2.7.1 1.3-.2 1.7-.2.3-.4.5-.7.5z"/></svg>
+      <span class="tip">واتس‌اپ</span>
+    </a>
+
+  </div>
+</body>
+</html>
+
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="py-10 border-t-2 border-black">
+            <!-- Instagram Bio Section -->
+            <div class="mb-8 text-center max-w-lg mx-auto p-4 border-2 border-gray-300" data-scroll>
+                <h4 class="font-bold text-lg mb-2">بیو کوتاه (اینستاگرام)</h4>
+                <p class="text-gray-700 leading-relaxed">
+                    IT & AI —<br>
+                    🧠 متخصص امنیت سایبری و هوش مصنوعی<br>
+                    🔐 آموزش امنیت | بازاریابی حرفه‌ای<br>
+                    💼 Social Media Manager | Server Automation
+                </p>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="text-center text-gray-600">
+                <p class="font-mono text-sm">© 2025 shahinnetplus</p>
+                <p class="text-sm mt-1">طراحی و توسعه با ❤️</p>
+            </div>
+        </footer>
+
+    </div> <!-- End of main content wrapper -->
+
+    <!-- Instagram embed script + JavaScript for Scroll Animations -->
+    <script async defer src="https://www.instagram.com/embed.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Select all elements with the 'data-scroll' attribute
+            const animatedElements = document.querySelectorAll('[data-scroll]');
+
+            if (animatedElements.length > 0) {
+                // Set up the Intersection Observer
+                const observer = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        // If the element is in view
+                        if (entry.isIntersecting) {
+                            // Add the 'in-view' class to trigger the animation
+                            entry.target.classList.add('in-view');
+                            
+                            // Optional: Stop observing the element after it has animated in
+                            // observer.unobserve(entry.target); 
+                        }
+                        // Optional: Remove class if you want it to animate every time
+                        // else {
+                        //    entry.target.classList.remove('in-view');
+                        // }
+                    });
+                }, {
+                    // Adjust rootMargin and threshold as needed
+                    // threshold: 0.1 // Triggers when 10% of the element is visible
+                });
+
+                // Observe each 'data-scroll' element
+                animatedElements.forEach(el => {
+                    observer.observe(el);
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>
